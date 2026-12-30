@@ -22,6 +22,7 @@ import {
   Pencil,
   ListChecks,
   Braces,
+  Calculator,
   Hash,
   Clock3,
   Radio,
@@ -50,6 +51,7 @@ import {
 import ServerTool from "./ServerTool.jsx";
 import SocketTool from "./SocketTool.jsx";
 import Api from "./Api.jsx";
+import CalculatorTool from "./CalculatorTool.jsx";
 import HashTool from "./HashTool.jsx";
 import { JsonTool, TimeTool } from "./Tools.jsx";
 import { monthDays, keyOf, shift } from "./dates.js";
@@ -886,6 +888,15 @@ function Desk({ t, lang, store, pick, send }) {
         "Hash text and generate random strings or UUIDs",
       ),
       HashTool,
+    ],
+    [
+      Calculator,
+      t("计算器", "Calculator"),
+      t(
+        "计算算式、折扣、涨跌幅与多人分账",
+        "Evaluate expressions, discounts, changes and split bills",
+      ),
+      CalculatorTool,
     ],
   ];
   const title = t("工作空间", "Workspace"),

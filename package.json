@@ -1,6 +1,6 @@
 {
   "name": "@local/daydesk",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "private": true,
   "type": "module",
   "exports": {
@@ -22,7 +22,8 @@
     "locale/*.json",
     "icon.svg",
     "LICENSE-lucide",
-    "LICENSE-noble-hashes"
+    "LICENSE-noble-hashes",
+    "LICENSE-decimal"
   ],
   "dsh": {
     "bundle": {
@@ -49,6 +50,7 @@
   },
   "devDependencies": {
     "@noble/hashes": "1.8.0",
+    "decimal.js": "10.6.0",
     "esbuild": "0.28.2",
     "lucide-react": "1.96.0",
     "prettier": "3.10.3",

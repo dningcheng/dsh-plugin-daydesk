@@ -1,0 +1,119 @@
+.wd .wc {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 345px), 1fr));
+  align-items: start;
+  gap: 16px;
+  max-width: 1160px;
+  width: 100%;
+  margin-inline: auto;
+  font-variant-numeric: tabular-nums;
+}
+.wc section,
+.wc-side {
+  min-width: 0;
+}
+.wc-side,
+.wc-quick {
+  display: grid;
+  gap: 14px;
+}
+.wc-display,
+.wc-quick,
+.wc-pad {
+  padding: 16px;
+}
+.wc-display {
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.wd .wc-display input {
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 18px;
+  text-align: right;
+  background: transparent;
+  border-color: transparent;
+}
+.wc-display output {
+  display: block;
+  font-size: clamp(26px, 3vw, 40px);
+  font-weight: 600;
+  text-align: right;
+  overflow-wrap: anywhere;
+  padding: 6px 10px 0;
+  line-height: 1.3;
+}
+.wc [role="alert"],
+.wc .wc-clear {
+  color: var(--bad);
+}
+.wc output small {
+  font-size: 16px;
+}
+.wc-pad {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+.wd .wc-pad button {
+  font-size: 20px;
+  height: clamp(40px, 6.2vh, 68px);
+  border-radius: 12px;
+  font-weight: 500;
+}
+.wc-pad button:active {
+  transform: scale(0.96);
+}
+.wc .wc-op,
+.wc button[aria-pressed="true"],
+.wc-answer {
+  background: var(--soft);
+  color: var(--accent);
+}
+.wc .wc-op:hover,
+.wc button[aria-pressed="true"] {
+  border-color: var(--accent);
+}
+.wc-quick .row {
+  flex-wrap: wrap;
+}
+.wc-quick label {
+  font-size: 13px;
+  color: var(--muted);
+}
+.wc-quick input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 5px;
+  color: var(--ink);
+  font-size: 16px;
+}
+.wc-answer {
+  border-radius: 10px;
+  padding: 10px 12px;
+  overflow-wrap: anywhere;
+}
+.wc-answer b {
+  font-size: 20px;
+}
+.wc-history {
+  padding: 8px 14px;
+  max-height: 34vh;
+  overflow: auto;
+}
+.wc-history p {
+  text-align: center;
+  padding: 18px 0;
+}
+.wc-history button.grow {
+  display: grid;
+  justify-content: stretch;
+  gap: 3px;
+  text-align: left;
+  border-color: transparent;
+  overflow-wrap: anywhere;
+}
+.wc-history b {
+  font-size: 16px;
+}
