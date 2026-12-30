@@ -133,12 +133,13 @@ const q = (s) => document.querySelector(s),
     );
 (async () => {
   const tray = ".wdTrayTab",
-    mini = '[title="最小化工作空间"]';
+    mini = '[title="收起到托盘"]';
   await act(async () => root.render(h(Shell)));
   assert(!q(tray));
   assert.equal(opens, 0);
   await nav("daydesk");
   assert(q(".wdPanel"));
+  assert.equal(q(mini).textContent, "收起");
   await click('[title="下月"]');
   const month = q(".wdNav strong").textContent;
   await click(".wdCell");

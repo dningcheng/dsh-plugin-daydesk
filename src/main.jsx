@@ -899,7 +899,7 @@ function Desk({ t, lang, store, pick, send }) {
         </div>
         <div className="row grow" style={{ justifyContent: "end" }}>
           <Controls {...{ store, t, pick, Modal }} />
-          <Minimize />
+          <Minimize showLabel />
         </div>
       </div>
       <Failure {...{ store, t }} />

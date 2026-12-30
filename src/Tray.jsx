@@ -8,16 +8,30 @@ import React, {
   useSyncExternalStore,
 } from "react";
 import { createPortal } from "react-dom";
-import { CalendarCheck, LockKeyhole, Minus, X, Maximize2 } from "lucide-react";
+import { CalendarCheck, LockKeyhole, X, Maximize2 } from "lucide-react";
 import "./tray.css";
 
 export const DeskWindow = createContext(null);
-export function Minimize() {
+export function Minimize({ showLabel = false }) {
   const { minimize, t } = useContext(DeskWindow);
-  const name = t("最小化工作空间", "Minimize workspace");
+  const name = t("收起到托盘", "Minimize to tray");
   return (
     <button type="button" title={name} aria-label={name} onClick={minimize}>
-      <Minus />
+      {showLabel && t("收起", "Minimize")}
+      <svg
+        viewBox="0 0 24 24"
+        width="24"
+        height="24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M12 3v11m-5-5 5 5 5-5" />
+        <path d="M3 14v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4" />
+      </svg>
     </button>
   );
 }
