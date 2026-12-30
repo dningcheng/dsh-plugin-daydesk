@@ -1,0 +1,44 @@
+.wsDesk.wssDesk {
+  grid-template-columns: clamp(245px, 27%, 320px) minmax(0, 1fr);
+}
+.wssDesk.wsDesk aside label:not(.wssEcho) {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.wssDesk aside :is(input:not([type="checkbox"]), select) {
+  color: var(--ink);
+  width: 100%;
+  padding: 9px;
+}
+.wssDesk .wssAddress {
+  padding: 10px 13px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.wssAddress code {
+  user-select: all;
+  overflow-wrap: anywhere;
+}
+.wssAddress small {
+  color: var(--muted);
+}
+.wssAddress button {
+  white-space: nowrap;
+}
+.wssDesk .wsEvent {
+  grid-template-columns: auto auto minmax(0, 1fr);
+}
+.wssWarn {
+  color: var(--dsw-alias-state-warn-primary);
+}
+@media (max-width: 820px) {
+  .wsDesk.wssDesk {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(520px, 1fr);
+  }
+  .wssDesk > aside {
+    overflow: visible;
+  }
+}

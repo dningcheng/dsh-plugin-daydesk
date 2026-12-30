@@ -1,0 +1,271 @@
+/* Follow the active DSH palette, not the OS preference. Keep all overrides local. */
+body[data-ds-dark-theme] :is(.wd.wdPanel, dialog.wd, .wd.waAlert) {
+  color-scheme: dark;
+  --ink: #f4f5f7;
+  --muted: #c6cbd5;
+  --accent: #f0f2f5;
+  --card: #30333b;
+  --bg: #23262d;
+  --soft: #444955;
+  --line: #494e59;
+  --good: #80e0ad;
+  --bad: #ff9f9f;
+  --wd-field: #262a32;
+  --wd-edge: #606674;
+  --wd-raised: #3b404a;
+  --wd-selected: #4c5360;
+  --wd-warn: #ffca76;
+  --wd-shadow: 0 2px 5px #0002;
+  scrollbar-color: #676e7b transparent;
+}
+body[data-ds-dark-theme] .wd.wdPanel {
+  background: var(--bg);
+}
+/* Illustration fills should not invert with the login card. */
+body[data-ds-dark-theme] .wdGate .wdOffice {
+  --illustration-skin: #f3d6c4;
+  --illustration-hair: #394662;
+  --illustration-blue: #88a6e8;
+  --illustration-teal: #82c9bd;
+  --illustration-mist: #48536a;
+  --illustration-screen: #7584a2;
+  --card: #dbe3f2;
+  color: #27324b;
+}
+body[data-ds-dark-theme] .wdGate .wdOffice > g:first-of-type path:last-child {
+  stroke: #546ead;
+}
+body[data-ds-dark-theme] .wdGate .wdOffice > path:last-child {
+  stroke: #99a7c1;
+}
+body[data-ds-dark-theme] .wdGate .wdHints svg {
+  opacity: 0.34;
+  color: #99a9c4;
+}
+body[data-ds-dark-theme] .wdGate .wdAccess {
+  box-shadow: 0 12px 36px #0003;
+}
+body[data-ds-dark-theme] .wd.wdGate .wdAccess input:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px #98a9c244;
+  border-color: #98a9c2;
+}
+body[data-ds-dark-theme] dialog.wd {
+  background: var(--card);
+  border-color: var(--wd-edge);
+  box-shadow: 0 18px 72px #0006;
+}
+body[data-ds-dark-theme] dialog.wd::backdrop {
+  background: rgb(9 11 16 / 45%);
+  backdrop-filter: blur(4px);
+}
+body[data-ds-dark-theme]
+  .wd
+  :is(.wdBar, .waManager > .row:first-child, .wdSettings > .row:first-child) {
+  background: #353942;
+}
+body[data-ds-dark-theme] .wd .wdBar > button:not(.plain, .wjCopy, .primary),
+body[data-ds-dark-theme]
+  .wd
+  .wdBar
+  > .row
+  > button:not(.plain, .wjCopy, .primary),
+body[data-ds-dark-theme] .wd .wdNav > button:not(.primary),
+body[data-ds-dark-theme] .wd .waActions button:not(.primary) {
+  background: var(--wd-raised);
+  border-color: var(--wd-edge);
+}
+body[data-ds-dark-theme] .wd .wdBar .wdTabs button {
+  background: transparent;
+}
+body[data-ds-dark-theme] .wd .wdBar .wdTabs button[aria-pressed="true"],
+body[data-ds-dark-theme] .wd :is(.wa, .wsDesk) button[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--wd-selected);
+  box-shadow: inset 0 0 0 1px var(--wd-edge);
+}
+body[data-ds-dark-theme]
+  .wd
+  .wdBar
+  > .row
+  > button:not(.primary):hover:not(:disabled),
+body[data-ds-dark-theme]
+  .wd
+  :is(.wdBar, .wdNav)
+  > button:not(.primary):hover:not(:disabled) {
+  background: var(--wd-selected);
+}
+body[data-ds-dark-theme]
+  .wd
+  :is(
+    input:not([type="checkbox"], [type="radio"]),
+    select,
+    textarea,
+    .wdMonthSearch,
+    .waSearch,
+    .wsSearch,
+    .wa pre,
+    .waEmpty,
+    .wt-editor,
+    .wt-tree
+  ) {
+  background: var(--wd-field);
+  border-color: var(--wd-edge);
+  color: var(--ink);
+  caret-color: var(--ink);
+}
+body[data-ds-dark-theme] .wd :is(.waSearch, .wsSearch, .wdMonthSearch) input {
+  background: transparent;
+}
+body[data-ds-dark-theme] .wd :is(input, textarea)::placeholder {
+  color: #aeb5c2;
+  opacity: 1;
+}
+body[data-ds-dark-theme] .wd :is(input, textarea, select):focus-visible {
+  outline: 2px solid #cbd2df;
+  outline-offset: 1px;
+}
+body[data-ds-dark-theme] .wd :is(input, textarea)[aria-invalid="true"] {
+  border-color: var(--bad);
+}
+body[data-ds-dark-theme] .wd button.primary {
+  color: #20232a;
+}
+body[data-ds-dark-theme] .wd button.primary:disabled {
+  opacity: 1;
+  background: var(--soft);
+  border-color: var(--line);
+  color: #b1b6c0;
+}
+
+/* Calendar: keep weekdays and weekends close, and make selection distinct from today. */
+body[data-ds-dark-theme] .wd .wdGrid > :is(:nth-child(7n), :nth-child(7n-1)) {
+  --day-surface: #2c2f37;
+  --weekday: #c3cad7;
+}
+body[data-ds-dark-theme] .wd .wdCell {
+  background: var(--day-surface, var(--card));
+  box-shadow: var(--wd-shadow);
+}
+body[data-ds-dark-theme] .wd .wdCell.outside:not(.dim) {
+  background: #292c34;
+  opacity: 0.72;
+}
+body[data-ds-dark-theme] .wd .wdCell.today {
+  background: #3c424d;
+  border-color: #e2e6ef;
+  box-shadow: inset 0 0 0 1px #e2e6ef;
+}
+body[data-ds-dark-theme] .wd .wdCell.today b {
+  color: #22252c;
+}
+body[data-ds-dark-theme] .wd .wdCell:hover:not(:disabled) {
+  background: #404651;
+  border-color: #858d9b;
+}
+body[data-ds-dark-theme]
+  .wd
+  .wdGrid
+  .wdCell[aria-pressed="true"]:not(:disabled) {
+  opacity: 1;
+  background: var(--wd-selected);
+  border-color: #bfc7d7;
+  box-shadow: inset 0 0 0 1px #bfc7d7;
+}
+body[data-ds-dark-theme] .wd .wdChip {
+  background: #474d59;
+  color: #f7f8fa;
+}
+body[data-ds-dark-theme] .wd .wdChip.journal {
+  background: #29483e;
+  color: #93ebba;
+}
+body[data-ds-dark-theme] .wd .wjFlag[data-done="false"] {
+  color: var(--wd-warn);
+}
+body[data-ds-dark-theme] .wd .wjSplit .wjReport[aria-checked="false"] span {
+  background: var(--wd-warn);
+}
+body[data-ds-dark-theme] .wd .wjSplit .wjCount {
+  background: var(--soft);
+  color: var(--ink);
+}
+body[data-ds-dark-theme] .wd .wjRows li:hover {
+  background: var(--wd-raised);
+}
+
+/* Panel separation for reminders, preferences, and developer tools. */
+body[data-ds-dark-theme] .wd .waManager {
+  --bg: #272a32;
+  --soft: #454b57;
+}
+body[data-ds-dark-theme]
+  .wd
+  .waManager
+  :is(.waShortcuts, .waRepeat, .waWeek, .waDate > .row, .wdAlarmButtons)
+  > button:not(.primary, [aria-pressed="true"]):not(:hover) {
+  color: var(--ink);
+  border-color: var(--wd-edge);
+  background: var(--wd-raised);
+}
+body[data-ds-dark-theme]
+  .wd
+  .waManager
+  :is(button.primary, button[aria-pressed="true"]):not(:disabled) {
+  background: #eef1f6;
+  border-color: #eef1f6;
+  color: #222631;
+  font-weight: 600;
+  box-shadow: none;
+}
+body[data-ds-dark-theme]
+  .wd
+  .waManager
+  :is(button.primary, button[aria-pressed="true"]):hover:not(:disabled) {
+  background: #fff;
+  border-color: #fff;
+}
+body[data-ds-dark-theme] .wd .wdAlarmRow {
+  background: var(--card);
+  border-color: var(--line);
+}
+body[data-ds-dark-theme] .wd .wdAlarmRow[data-selected="true"] {
+  background: #414753;
+  border-color: #9099a9;
+}
+body[data-ds-dark-theme] .wd .waClock {
+  background: var(--wd-raised);
+}
+body[data-ds-dark-theme]
+  .wd
+  :is(.waClock, .waOptions, .waWeek, .waDates)
+  button:not([aria-pressed="true"]):not(:hover) {
+  background: transparent;
+}
+body[data-ds-dark-theme] .wd .waDates button:disabled {
+  opacity: 0.46;
+}
+body[data-ds-dark-theme]
+  .wd
+  :is(
+    .wdPortal > div > button,
+    .wa > aside,
+    .wa > section,
+    .wsDesk > aside,
+    .wsDesk > section,
+    .wt section,
+    .wrTemplateList > div,
+    .wrChoose > button
+  ) {
+  box-shadow: var(--wd-shadow);
+}
+body[data-ds-dark-theme]
+  .wd
+  :is(.wrTemplateList > div, .wrChoose > button, .waConfirm, .wjDeleteOverlay) {
+  background: var(--wd-raised);
+}
+body[data-ds-dark-theme] .wd.waAlert {
+  background: #373b45;
+  border-color: var(--wd-edge);
+  box-shadow: 0 12px 40px #0005;
+}

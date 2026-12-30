@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.png binary
+client.js linguist-generated=true
+listener.cjs linguist-generated=true

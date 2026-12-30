@@ -1,0 +1,325 @@
+.wa {
+  display: grid;
+  grid-template-columns: minmax(160px, 0.56fr) minmax(330px, 1.25fr) minmax(
+      240px,
+      1fr
+    );
+  gap: 10px;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  color: var(--ink);
+  font-size: 13px;
+}
+.wa > aside,
+.wa > section {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  min-height: 320px;
+  overflow: auto;
+}
+.wa strong,
+.wa span,
+.wa section input:not([type="checkbox"]) {
+  min-width: 0;
+  flex: 1;
+}
+.wa button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.wa svg {
+  width: 15px;
+  height: 15px;
+  vertical-align: middle;
+  flex: none;
+}
+.wa small,
+.wa label,
+.waGroup,
+.waEmpty {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.waList,
+.waEmpty,
+.wa pre,
+.wa textarea {
+  overflow: auto;
+  flex: 1;
+  min-height: 70px;
+}
+.wa span {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.wa .waItem,
+.waGroup button,
+.waTabs button {
+  background: none;
+  border: 0;
+  color: inherit;
+  padding: 8px;
+  box-shadow: none;
+}
+.wa .waItem {
+  width: 100%;
+  text-align: left;
+  gap: 9px;
+  border-radius: 8px;
+}
+.waItem b {
+  font: 700 10px monospace;
+}
+.wa button[aria-pressed="true"],
+.wa .waItem:hover {
+  background: var(--soft);
+  color: var(--accent);
+}
+.waRows {
+  /* Keep the focus ring inside the scrollport without shifting the fields. */
+  padding: 4px;
+  margin: -4px;
+  scroll-padding: 4px;
+  flex: 1;
+  min-height: 100px;
+  overflow: auto;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+.waPair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) auto 32px;
+  align-items: center;
+  gap: 6px;
+}
+.waFormPair {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) 32px;
+}
+.waMultipart {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.4fr) 32px;
+  align-items: start;
+}
+.waMultipart select {
+  padding-inline: 5px;
+}
+.waFileField {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.waFileField button {
+  max-width: 100%;
+  min-width: 0;
+}
+.waFileField button span {
+  text-align: left;
+}
+.wa .waBodyTools select {
+  width: 150px;
+  min-width: 0;
+  padding: 5px 6px;
+  font-size: 12px;
+  text-overflow: ellipsis;
+}
+.waPair label {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  white-space: nowrap;
+}
+.waPair button {
+  padding: 7px;
+}
+.wa small[role="alert"] {
+  color: var(--bad);
+}
+.waTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 6px;
+  color: var(--muted);
+}
+.waTabs button {
+  font-size: 12px;
+}
+.wa pre,
+.wa textarea,
+.waEmpty {
+  border-radius: 10px;
+  background: var(--bg);
+  padding: 13px;
+  margin: 0;
+  border: 1px solid var(--line);
+}
+.wa pre,
+.wa textarea {
+  resize: none;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font:
+    12px/1.7 ui-monospace,
+    monospace;
+  color: var(--ink);
+}
+.waEmpty {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 12px;
+  text-align: center;
+}
+.waEmpty svg {
+  color: var(--accent);
+  width: 32px;
+  height: 32px;
+}
+.wa button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.wa .waSearch {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 0 0 36px;
+  padding: 0 9px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--bg);
+}
+.wa .waSearch:focus-within {
+  border-color: var(--accent);
+}
+.wa .waSearch input {
+  min-width: 0;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  outline: none;
+}
+.wa .waNoMatch {
+  display: grid;
+  gap: 12px;
+  text-align: center;
+  padding: 20px 0;
+  color: var(--muted);
+}
+.wa .waFold {
+  min-width: 0;
+  flex: 1;
+  justify-content: flex-start;
+  text-align: left;
+  padding-inline: 3px;
+}
+.waFold[aria-expanded="true"] svg:first-child {
+  transform: rotate(90deg);
+}
+.wa .waFold:hover {
+  color: var(--ink);
+}
+.waDelete {
+  position: relative;
+  display: flex;
+}
+.waDelete > button:hover,
+.waDelete > button[aria-expanded="true"] {
+  color: var(--bad);
+}
+.waConfirm {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 3;
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  white-space: nowrap;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 6px 24px color-mix(in srgb, var(--ink) 14%, transparent);
+}
+.wa .waConfirm .row button:last-child {
+  color: var(--bad);
+  border-color: var(--bad);
+  background: color-mix(in srgb, var(--bad) 8%, var(--card));
+}
+.wa .waCurlActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  white-space: nowrap;
+}
+.wa .waCurl {
+  color: var(--accent);
+}
+.wa .waFeedback {
+  min-width: 3.5em;
+  text-align: right;
+  color: var(--good);
+}
+.wa .waBodyTools {
+  flex: 0 1 auto;
+  gap: 2px;
+  padding-left: 5px;
+  color: var(--muted);
+}
+.wa .waBodyTools button {
+  padding: 6px;
+}
+.wa .waTabs:has(.waBodyTools) {
+  align-items: center;
+}
+.wa section:has(.waCurlActions) {
+  container-type: inline-size;
+}
+.wa .waBodyTools select:has(option[value="encoded"]:checked) {
+  width: 184px;
+}
+@container (max-width: 560px) {
+  .wa .waBodyTools select {
+    width: 120px;
+  }
+  .wa .waTabs button {
+    padding-inline: 5px;
+  }
+  .wa .waCurlActions .waFeedback:empty {
+    display: none;
+  }
+}
+.wa textarea[aria-invalid="true"] {
+  border-color: var(--bad);
+}
+.wa small[role="alert"] {
+  max-height: 64px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  flex: none;
+}
+
+.wa .row.waRequestNames {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
+}
+.waRequestNames > input {
+  width: 100%;
+}

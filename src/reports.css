@@ -1,0 +1,74 @@
+.wd .wdGrid .wdCell {
+  user-select: none;
+  -webkit-user-select: none;
+}
+.wd .wdGrid .wdCell[aria-pressed="true"],
+.wd .wdGrid .wdCell[aria-pressed="true"]:hover:not(:disabled) {
+  opacity: 1;
+  background: color-mix(in srgb, var(--accent) 13%, var(--card));
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.wrTemplates {
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--line);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+}
+.wrTemplates > .row {
+  padding: 16px 24px;
+  flex: none;
+}
+.wrTemplateList {
+  overflow: auto;
+  padding: 0 24px 20px;
+}
+.wrTemplateList > div {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+}
+.wrTemplateList > div + div {
+  margin-top: 14px;
+}
+@media (max-width: 850px) {
+  .wrTemplates {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .wrTemplates > .row {
+    padding: 16px;
+    flex-wrap: wrap;
+  }
+  .wrTemplateList {
+    padding: 0 16px 16px;
+    overflow: visible;
+  }
+}
+.wrTemplateList .row {
+  align-items: flex-end;
+  margin-bottom: 8px;
+}
+.wrTemplates textarea {
+  resize: vertical;
+  padding: 10px;
+  line-height: 1.5;
+}
+.wd .wrChoose > button {
+  align-items: stretch;
+  flex-direction: column;
+  text-align: left;
+  white-space: normal;
+  height: auto;
+  overflow-wrap: anywhere;
+  padding: 12px;
+  flex-shrink: 0;
+}
+.wrChoose > button small {
+  white-space: pre-wrap;
+}

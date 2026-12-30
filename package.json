@@ -1,0 +1,56 @@
+{
+  "name": "@local/daydesk",
+  "version": "1.6.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "vault.js",
+    "http.js",
+    "http-host.js",
+    "alarms.js",
+    "listener.cjs",
+    "LICENSE-ws",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "LICENSE-lucide"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "description": "Daydesk · DSH 工作空间：工作日历、AI 汇总报告、定时提醒与开发工具集",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dningcheng/dsh-plugin-daydesk.git"
+  },
+  "homepage": "https://github.com/dningcheng/dsh-plugin-daydesk#readme",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "test": "node --test src/*.test.mjs",
+    "test:tray": "node src/tray.integration.cjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "lucide-react": "1.96.0",
+    "prettier": "3.10.3",
+    "react": "19.3.1",
+    "ws": "^8.23.4"
+  }
+}
