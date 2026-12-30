@@ -1,6 +1,6 @@
 {
   "name": "@local/daydesk",
-  "version": "1.6.1",
+  "version": "1.7.0",
   "private": true,
   "type": "module",
   "exports": {
@@ -21,7 +21,8 @@
     "cordis.patch.yml",
     "locale/*.json",
     "icon.svg",
-    "LICENSE-lucide"
+    "LICENSE-lucide",
+    "LICENSE-noble-hashes"
   ],
   "dsh": {
     "bundle": {
@@ -47,6 +48,7 @@
     "test:tray": "node src/tray.integration.cjs"
   },
   "devDependencies": {
+    "@noble/hashes": "1.8.0",
     "esbuild": "0.28.2",
     "lucide-react": "1.96.0",
     "prettier": "3.10.3",

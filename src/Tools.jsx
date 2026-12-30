@@ -2,7 +2,7 @@ import React, { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Copy, Check, ChevronRight, Clock, Braces } from "lucide-react";
 import "./tools.css";
 
-function Clip({ value, t }) {
+export function Clip({ value, t }) {
   const [state, set] = useState("");
   async function copy() {
     try {

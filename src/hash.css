@@ -1,0 +1,63 @@
+.wd .wh {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 16px;
+  align-content: start;
+}
+.wh section {
+  min-width: 0;
+}
+.wh .wh-body {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: 16px;
+}
+.wh .row {
+  flex-wrap: wrap;
+}
+.wh label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.wh input[type="checkbox"] {
+  accent-color: var(--accent);
+  margin: 0;
+}
+.wh .wh-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+}
+.wd .wh :is(textarea, input[type="text"], input[type="number"], code) {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  display: block;
+  padding: 9px 11px;
+  background: var(--bg);
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font: var(--wt-code);
+}
+.wd .wh code {
+  margin-top: 5px;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.wd .wh textarea {
+  resize: vertical;
+  min-height: 92px;
+}
+.wd .wh button[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--soft);
+  border-color: var(--accent);
+}
+.wh .primary {
+  justify-content: center;
+}

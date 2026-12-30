@@ -173,6 +173,12 @@ const q = (s) => document.querySelector(s),
   assert.equal(q(".waInfo input").value, "draft");
   await click('dialog [title="关闭"]');
   await click(".wdTabs button:last-child");
+  await click(".wdPortal button:nth-child(6)");
+  await input('.wh textarea[aria-label="原文"]', "abc");
+  assert.equal(q(".wh code").textContent, "900150983cd24fb0d6963f7d28e17f72");
+  await click(".wh .primary");
+  assert.match(q(".wh textarea[readonly]").value, /^[a-zA-Z0-9]{32}$/);
+  await click(".wdTabs button:last-child");
   await click(".wdPortal button");
   const url = '[aria-label="请求地址"]';
   await input(url, "https://example.org/test");

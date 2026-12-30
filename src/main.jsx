@@ -22,6 +22,7 @@ import {
   Pencil,
   ListChecks,
   Braces,
+  Hash,
   Clock3,
   Radio,
   Server,
@@ -49,6 +50,7 @@ import {
 import ServerTool from "./ServerTool.jsx";
 import SocketTool from "./SocketTool.jsx";
 import Api from "./Api.jsx";
+import HashTool from "./HashTool.jsx";
 import { JsonTool, TimeTool } from "./Tools.jsx";
 import { monthDays, keyOf, shift } from "./dates.js";
 import { Gate, Controls, Failure } from "./Access.jsx";
@@ -875,6 +877,15 @@ function Desk({ t, lang, store, pick, send }) {
         "Host an endpoint and broadcast messages",
       ),
       ServerTool,
+    ],
+    [
+      Hash,
+      t("Hash 工具", "Hash tools"),
+      t(
+        "计算文本摘要，生成随机串与 UUID",
+        "Hash text and generate random strings or UUIDs",
+      ),
+      HashTool,
     ],
   ];
   const title = t("工作空间", "Workspace"),
